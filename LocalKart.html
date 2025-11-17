@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LocalKart - Discover Local Sellers</title>
+  <!-- Font Awesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Link to external CSS file -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Header -->
+  <div class="header">
+    <div class="header-content">
+      <div class="logo" onclick="showHome()">🛒 LocalKart</div>
+      <div class="nav-buttons" id="navButtons">
+        <button class="nav-btn" onclick="openModal('loginModal')">Login</button>
+        <button class="nav-btn primary" onclick="openModal('registerModal')">Become a Seller</button>
+      </div>
+      <div class="nav-buttons" id="userNav" style="display: none;">
+        <span class="user-info"><i class="fas fa-user-circle"></i> <span id="userName"></span></span>
+        <button class="nav-btn" onclick="showDashboard()">Dashboard</button>
+        <button class="nav-btn" onclick="logout()">Logout</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Home Page -->
+  <div id="homePage">
+    <div class="container">
+      <div class="search-section">
+        <div class="search-bar">
+          <input type="text" class="search-input" id="searchInput" placeholder="Search for products, sellers, or locations...">
+          <select class="search-input" id="locationFilter" style="flex: 0.5; min-width: 150px;">
+            <option value="">All Locations</option>
+  <option value="Agra">Agra</option>
+  <option value="Ahmedabad">Ahmedabad</option>
+  <option value="Ajanta">Ajanta</option>
+  <option value="Ajmer">Ajmer</option>
+  <option value="Alappuzha">Alappuzha</option>
+  <option value="Aligarh">Aligarh</option>
+  <option value="Amravati">Amravati</option>
+  <option value="Amritsar">Amritsar</option>
+  <option value="Aizawl">Aizawl</option>
+  <option value="Anantapur">Anantapur</option>
+  <option value="Bareilly">Bareilly</option>
+  <option value="Belgaum">Belgaum</option>
+  <option value="Bhilai">Bhilai</option>
+  <option value="Bikaner">Bikaner</option>
+  <option value="Bhopal">Bhopal</option>
+  <option value="Bhagalpur">Bhagalpur</option>
+  <option value="Bhavnagar">Bhavnagar</option>
+  <option value="Bhubaneswar">Bhubaneswar</option>
+  <option value="Bilaspur">Bilaspur</option>
+  <option value="BilaspurChhattisgarh">BilaspurChhattisgarh</option>
+  <option value="Chandigarh">Chandigarh</option>
+  <option value="Chennai">Chennai</option>
+  <option value="Chittoor">Chittoor</option>
+  <option value="Coimbatore">Coimbatore</option>
+  <option value="Coorg">Coorg</option>
+  <option value="Darbhanga">Darbhanga</option>
+  <option value="Dibrugarh">Dibrugarh</option>
+  <option value="Dehradun">Dehradun</option>
+  <option value="Dharamshala">Dharamshala</option>
+  <option value="Dimapur">Dimapur</option>
+  <option value="Erode">Erode</option>
+  <option value="Ellora">Ellora</option>
+  <option value="Fatehpur">Fatehpur</option>
+  <option value="Firozabad">Firozabad</option>
+  <option value="Gangapur">Gangapur</option>
+  <option value="Gangtok">Gangtok</option>
+  <option value="Goa">Goa</option>
+  <option value="Gulbarga">Gulbarga</option>
+  <option value="Guntur">Guntur</option>
+  <option value="Gwalior">Gwalior</option>
+  <option value="Hampi">Hampi</option>
+  <option value="Hoshiarpur">Hoshiarpur</option>
+  <option value="Hubli">Hubli</option>
+  <option value="Hyderabad">Hyderabad</option>
+  <option value="Imphal">Imphal</option>
+  <option value="Indore">Indore</option>
+  <option value="Itanagar">Itanagar</option>
+  <option value="Jabalpur">Jabalpur</option>
+  <option value="Jaipur">Jaipur</option>
+  <option value="Jaisalmer">Jaisalmer</option>
+  <option value="Jalandhar">Jalandhar</option>
+  <option value="Jammu">Jammu</option>
+  <option value="Jamnagar">Jamnagar</option>
+  <option value="Jodhpur">Jodhpur</option>
+  <option value="Kakinada">Kakinada</option>
+  <option value="Kohima">Kohima</option>
+  <option value="Kolkata">Kolkata</option>
+  <option value="Kota">Kota</option>
+  <option value="Kurnool">Kurnool</option>
+  <option value="Mahabalipuram">Mahabalipuram</option>
+  <option value="Mangalore">Mangalore</option>
+  <option value="Manali">Manali</option>
+  <option value="Mysore">Mysore</option>
+  <option value="Mysuru">Mysuru</option>
+  <option value="Nagpur">Nagpur</option>
+  <option value="Nagercoil">Nagercoil</option>
+  <option value="Nasik">Nasik</option>
+  <option value="Noida">Noida</option>
+  <option value="Nainital">Nainital</option>
+  <option value="Panaji">Panaji</option>
+  <option value="Patna">Patna</option>
+  <option value="Puri">Puri</option>
+  <option value="Pune">Pune</option>
+  <option value="Rajahmundry">Rajahmundry</option>
+  <option value="Rajkot">Rajkot</option>
+  <option value="Rajapalayam">Rajapalayam</option>
+  <option value="Rameswaram">Rameswaram</option>
+  <option value="Ranchi">Ranchi</option>
+  <option value="Ratlam">Ratlam</option>
+  <option value="Rewa">Rewa</option>
+  <option value="Rishikesh">Rishikesh</option>
+  <option value="Roorkee">Roorkee</option>
+  <option value="Rourkela">Rourkela</option>
+  <option value="Salem">Salem</option>
+  <option value="Shirdi">Shirdi</option>
+  <option value="Shillong">Shillong</option>
+  <option value="Saharanpur">Saharanpur</option>
+  <option value="Siliguri">Siliguri</option>
+  <option value="Solapur">Solapur</option>
+  <option value="Surat">Surat</option>
+  <option value="Surendranagar">Surendranagar</option>
+  <option value="Sikkim">Sikkim</option>
+  <option value="Thiruvananthapuram">Thiruvananthapuram</option>
+  <option value="Tirupati">Tirupati</option>
+  <option value="Tirunelveli">Tirunelveli</option>
+  <option value="Tiruchirappalli">Tiruchirappalli</option>
+  <option value="Udaipur">Udaipur</option>
+  <option value="Udupi">Udupi</option>
+  <option value="Vadodara">Vadodara</option>
+  <option value="Varanasi">Varanasi</option>
+  <option value="Vellore">Vellore</option>
+  <option value="Vijayanagaram">Vijayanagaram</option>
+  <option value="Vijayawada">Vijayawada</option>
+  <option value="Visakhapatnam">Visakhapatnam</option>
+  <option value="Warangal">Warangal</option>
+  <option value="West Bengal">West Bengal</option>
+          </select>
+        </div>
+        <div class="filters">
+          <button class="filter-btn active" data-category="all">All Products</button>
+          <button class="filter-btn" data-category="food">Food & Beverages</button>
+          <button class="filter-btn" data-category="crafts">Handicrafts</button>
+          <button class="filter-btn" data-category="clothes">Clothing</button>
+          <button class="filter-btn" data-category="agriculture">Agriculture</button>
+          <button class="filter-btn" data-category="home appliances">Home Appliances</button>
+          <button class="filter-btn" data-category="electronics">Electronics</button>
+        </div>
+      </div>
+      <h2 class="section-title">Featured Local Products</h2>
+      <div class="products-grid" id="productsGrid"></div>
+    </div>
+  </div>
+
+  <!-- Seller Dashboard -->
+  <div id="dashboardPage" class="dashboard">
+    <div class="container">
+      <div class="dashboard-header">
+        <h1 class="dashboard-title">Seller Dashboard</h1>
+        <div class="dashboard-stats">
+          <div class="stat-card">
+            <div class="stat-number" id="totalProducts">0</div>
+            <div class="stat-label">Total Products</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number" id="activeProducts">0</div>
+            <div class="stat-label">Active Products</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number" id="totalViews">0</div>
+            <div class="stat-label">Total Views</div>
+          </div>
+        </div>
+      </div>
+      <div class="dashboard-actions">
+        <button class="action-btn" onclick="openModal('addProductModal')">
+          <i class="fas fa-plus"></i> Add New Product
+        </button>
+      </div>
+      <div class="product-table">
+        <h2 style="margin-bottom: 1rem;">My Products</h2>
+        <div id="alertMessage" class="alert"></div>
+        <table id="productsTable">
+          <thead>
+            <tr>
+              <th>Image</th>
+              <th>Product</th>
+              <th>Category</th>
+              <th>Location</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="productTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Login Modal -->
+  <div id="loginModal" class="modal">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal('loginModal')">&times;</button>
+      <h2 class="modal-title">Login</h2>
+      <form onsubmit="login(event)">
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input type="email" class="form-input" id="loginEmail" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input type="password" class="form-input" id="loginPassword" required>
+        </div>
+        <button type="submit" class="form-btn">Login</button>
+        <div class="form-link">
+          Don't have an account? <a onclick="closeModal('loginModal'); openModal('registerModal')">Register here</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Register Modal -->
+  <div id="registerModal" class="modal">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal('registerModal')">&times;</button>
+      <h2 class="modal-title">Become a Seller</h2>
+      <form onsubmit="register(event)">
+        <div class="form-group">
+          <label class="form-label">Full Name</label>
+          <input type="text" class="form-input" id="registerName" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Business Name</label>
+          <input type="text" class="form-input" id="registerBusiness" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input type="email" class="form-input" id="registerEmail" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Phone Number</label>
+          <input type="tel" class="form-input" id="registerPhone" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Location</label>
+          <select class="form-select" id="registerLocation" required>
+            <option value="">Select Location</option>
+  <option value="Agra">Agra</option>
+  <option value="Ahmedabad">Ahmedabad</option>
+  <option value="Ajanta">Ajanta</option>
+  <option value="Ajmer">Ajmer</option>
+  <option value="Alappuzha">Alappuzha</option>
+  <option value="Aligarh">Aligarh</option>
+  <option value="Amravati">Amravati</option>
+  <option value="Amritsar">Amritsar</option>
+  <option value="Aizawl">Aizawl</option>
+  <option value="Anantapur">Anantapur</option>
+  <option value="Bareilly">Bareilly</option>
+  <option value="Belgaum">Belgaum</option>
+  <option value="Bhilai">Bhilai</option>
+  <option value="Bikaner">Bikaner</option>
+  <option value="Bhopal">Bhopal</option>
+  <option value="Bhagalpur">Bhagalpur</option>
+  <option value="Bhavnagar">Bhavnagar</option>
+  <option value="Bhubaneswar">Bhubaneswar</option>
+  <option value="Bilaspur">Bilaspur</option>
+  <option value="BilaspurChhattisgarh">BilaspurChhattisgarh</option>
+  <option value="Chandigarh">Chandigarh</option>
+  <option value="Chennai">Chennai</option>
+  <option value="Chittoor">Chittoor</option>
+  <option value="Coimbatore">Coimbatore</option>
+  <option value="Coorg">Coorg</option>
+  <option value="Darbhanga">Darbhanga</option>
+  <option value="Dibrugarh">Dibrugarh</option>
+  <option value="Dehradun">Dehradun</option>
+  <option value="Dharamshala">Dharamshala</option>
+  <option value="Dimapur">Dimapur</option>
+  <option value="Erode">Erode</option>
+  <option value="Ellora">Ellora</option>
+  <option value="Fatehpur">Fatehpur</option>
+  <option value="Firozabad">Firozabad</option>
+  <option value="Gangapur">Gangapur</option>
+  <option value="Gangtok">Gangtok</option>
+  <option value="Goa">Goa</option>
+  <option value="Gulbarga">Gulbarga</option>
+  <option value="Guntur">Guntur</option>
+  <option value="Gwalior">Gwalior</option>
+  <option value="Hampi">Hampi</option>
+  <option value="Hoshiarpur">Hoshiarpur</option>
+  <option value="Hubli">Hubli</option>
+  <option value="Hyderabad">Hyderabad</option>
+  <option value="Imphal">Imphal</option>
+  <option value="Indore">Indore</option>
+  <option value="Itanagar">Itanagar</option>
+  <option value="Jabalpur">Jabalpur</option>
+  <option value="Jaipur">Jaipur</option>
+  <option value="Jaisalmer">Jaisalmer</option>
+  <option value="Jalandhar">Jalandhar</option>
+  <option value="Jammu">Jammu</option>
+  <option value="Jamnagar">Jamnagar</option>
+  <option value="Jodhpur">Jodhpur</option>
+  <option value="Kakinada">Kakinada</option>
+  <option value="Kohima">Kohima</option>
+  <option value="Kolkata">Kolkata</option>
+  <option value="Kota">Kota</option>
+  <option value="Kurnool">Kurnool</option>
+  <option value="Mahabalipuram">Mahabalipuram</option>
+  <option value="Mangalore">Mangalore</option>
+  <option value="Manali">Manali</option>
+  <option value="Mysore">Mysore</option>
+  <option value="Mysuru">Mysuru</option>
+  <option value="Nagpur">Nagpur</option>
+  <option value="Nagercoil">Nagercoil</option>
+  <option value="Nasik">Nasik</option>
+  <option value="Noida">Noida</option>
+  <option value="Nainital">Nainital</option>
+  <option value="Panaji">Panaji</option>
+  <option value="Patna">Patna</option>
+  <option value="Puri">Puri</option>
+  <option value="Pune">Pune</option>
+  <option value="Rajahmundry">Rajahmundry</option>
+  <option value="Rajkot">Rajkot</option>
+  <option value="Rajapalayam">Rajapalayam</option>
+  <option value="Rameswaram">Rameswaram</option>
+  <option value="Ranchi">Ranchi</option>
+  <option value="Ratlam">Ratlam</option>
+  <option value="Rewa">Rewa</option>
+  <option value="Rishikesh">Rishikesh</option>
+  <option value="Roorkee">Roorkee</option>
+  <option value="Rourkela">Rourkela</option>
+  <option value="Salem">Salem</option>
+  <option value="Shirdi">Shirdi</option>
+  <option value="Shillong">Shillong</option>
+  <option value="Saharanpur">Saharanpur</option>
+  <option value="Siliguri">Siliguri</option>
+  <option value="Solapur">Solapur</option>
+  <option value="Surat">Surat</option>
+  <option value="Surendranagar">Surendranagar</option>
+  <option value="Sikkim">Sikkim</option>
+  <option value="Thiruvananthapuram">Thiruvananthapuram</option>
+  <option value="Tirupati">Tirupati</option>
+  <option value="Tirunelveli">Tirunelveli</option>
+  <option value="Tiruchirappalli">Tiruchirappalli</option>
+  <option value="Udaipur">Udaipur</option>
+  <option value="Udupi">Udupi</option>
+  <option value="Vadodara">Vadodara</option>
+  <option value="Varanasi">Varanasi</option>
+  <option value="Vellore">Vellore</option>
+  <option value="Vijayanagaram">Vijayanagaram</option>
+  <option value="Vijayawada">Vijayawada</option>
+  <option value="Visakhapatnam">Visakhapatnam</option>
+  <option value="Warangal">Warangal</option>
+  <option value="West Bengal">West Bengal</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input type="password" class="form-input" id="registerPassword" required>
+        </div>
+        <button type="submit" class="form-btn">Register</button>
+        <div class="form-link">
+          Already have an account? <a onclick="closeModal('registerModal'); openModal('loginModal')">Login here</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add/Edit Product Modal -->
+  <div id="addProductModal" class="modal">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal('addProductModal')">&times;</button>
+      <h2 class="modal-title" id="productModalTitle">Add New Product</h2>
+      <form onsubmit="saveProduct(event)">
+        <input type="hidden" id="editProductId">
+        <div class="form-group">
+          <label class="form-label">Product Name</label>
+          <input type="text" class="form-input" id="productName" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Category</label>
+          <select class="form-select" id="productCategory" required>
+            <option value="">Select Category</option>
+            <option value="food">Food & Beverages</option>
+            <option value="crafts">Handicrafts</option>
+            <option value="clothes">Clothing</option>
+            <option value="agriculture">Agriculture</option>
+            <option value="home appliances">Home Appliances</option>
+            <option value="electronics">Electronics</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Location</label>
+          <select class="form-select" id="productLocation" required>
+            <option value="">Select Location</option>
+  <option value="Agra">Agra</option>
+  <option value="Ahmedabad">Ahmedabad</option>
+  <option value="Ajanta">Ajanta</option>
+  <option value="Ajmer">Ajmer</option>
+  <option value="Alappuzha">Alappuzha</option>
+  <option value="Aligarh">Aligarh</option>
+  <option value="Amravati">Amravati</option>
+  <option value="Amritsar">Amritsar</option>
+  <option value="Aizawl">Aizawl</option>
+  <option value="Anantapur">Anantapur</option>
+  <option value="Bareilly">Bareilly</option>
+  <option value="Belgaum">Belgaum</option>
+  <option value="Bhilai">Bhilai</option>
+  <option value="Bikaner">Bikaner</option>
+  <option value="Bhopal">Bhopal</option>
+  <option value="Bhagalpur">Bhagalpur</option>
+  <option value="Bhavnagar">Bhavnagar</option>
+  <option value="Bhubaneswar">Bhubaneswar</option>
+  <option value="Bilaspur">Bilaspur</option>
+  <option value="BilaspurChhattisgarh">BilaspurChhattisgarh</option>
+  <option value="Chandigarh">Chandigarh</option>
+  <option value="Chennai">Chennai</option>
+  <option value="Chittoor">Chittoor</option>
+  <option value="Coimbatore">Coimbatore</option>
+  <option value="Coorg">Coorg</option>
+  <option value="Darbhanga">Darbhanga</option>
+  <option value="Dibrugarh">Dibrugarh</option>
+  <option value="Dehradun">Dehradun</option>
+  <option value="Dharamshala">Dharamshala</option>
+  <option value="Dimapur">Dimapur</option>
+  <option value="Erode">Erode</option>
+  <option value="Ellora">Ellora</option>
+  <option value="Fatehpur">Fatehpur</option>
+  <option value="Firozabad">Firozabad</option>
+  <option value="Gangapur">Gangapur</option>
+  <option value="Gangtok">Gangtok</option>
+  <option value="Goa">Goa</option>
+  <option value="Gulbarga">Gulbarga</option>
+  <option value="Guntur">Guntur</option>
+  <option value="Gwalior">Gwalior</option>
+  <option value="Hampi">Hampi</option>
+  <option value="Hoshiarpur">Hoshiarpur</option>
+  <option value="Hubli">Hubli</option>
+  <option value="Hyderabad">Hyderabad</option>
+  <option value="Imphal">Imphal</option>
+  <option value="Indore">Indore</option>
+  <option value="Itanagar">Itanagar</option>
+  <option value="Jabalpur">Jabalpur</option>
+  <option value="Jaipur">Jaipur</option>
+  <option value="Jaisalmer">Jaisalmer</option>
+  <option value="Jalandhar">Jalandhar</option>
+  <option value="Jammu">Jammu</option>
+  <option value="Jamnagar">Jamnagar</option>
+  <option value="Jodhpur">Jodhpur</option>
+  <option value="Kakinada">Kakinada</option>
+  <option value="Kohima">Kohima</option>
+  <option value="Kolkata">Kolkata</option>
+  <option value="Kota">Kota</option>
+  <option value="Kurnool">Kurnool</option>
+  <option value="Mahabalipuram">Mahabalipuram</option>
+  <option value="Mangalore">Mangalore</option>
+  <option value="Manali">Manali</option>
+  <option value="Mysore">Mysore</option>
+  <option value="Mysuru">Mysuru</option>
+  <option value="Nagpur">Nagpur</option>
+  <option value="Nagercoil">Nagercoil</option>
+  <option value="Nasik">Nasik</option>
+  <option value="Noida">Noida</option>
+  <option value="Nainital">Nainital</option>
+  <option value="Panaji">Panaji</option>
+  <option value="Patna">Patna</option>
+  <option value="Puri">Puri</option>
+  <option value="Pune">Pune</option>
+  <option value="Rajahmundry">Rajahmundry</option>
+  <option value="Rajkot">Rajkot</option>
+  <option value="Rajapalayam">Rajapalayam</option>
+  <option value="Rameswaram">Rameswaram</option>
+  <option value="Ranchi">Ranchi</option>
+  <option value="Ratlam">Ratlam</option>
+  <option value="Rewa">Rewa</option>
+  <option value="Rishikesh">Rishikesh</option>
+  <option value="Roorkee">Roorkee</option>
+  <option value="Rourkela">Rourkela</option>
+  <option value="Salem">Salem</option>
+  <option value="Shirdi">Shirdi</option>
+  <option value="Shillong">Shillong</option>
+  <option value="Saharanpur">Saharanpur</option>
+  <option value="Siliguri">Siliguri</option>
+  <option value="Solapur">Solapur</option>
+  <option value="Surat">Surat</option>
+  <option value="Surendranagar">Surendranagar</option>
+  <option value="Sikkim">Sikkim</option>
+  <option value="Thiruvananthapuram">Thiruvananthapuram</option>
+  <option value="Tirupati">Tirupati</option>
+  <option value="Tirunelveli">Tirunelveli</option>
+  <option value="Tiruchirappalli">Tiruchirappalli</option>
+  <option value="Udaipur">Udaipur</option>
+  <option value="Udupi">Udupi</option>
+  <option value="Vadodara">Vadodara</option>
+  <option value="Varanasi">Varanasi</option>
+  <option value="Vellore">Vellore</option>
+  <option value="Vijayanagaram">Vijayanagaram</option>
+  <option value="Vijayawada">Vijayawada</option>
+  <option value="Visakhapatnam">Visakhapatnam</option>
+  <option value="Warangal">Warangal</option>
+  <option value="West Bengal">West Bengal</option>
+          </select>
+        </div>
+
+        <!-- Phone Number -->
+        <div class="form-group">
+          <label class="form-label">Phone Number</label>
+          <input type="tel" class="form-input" id="productPhone" placeholder="Enter seller phone number" required>
+        </div>
+
+        <!-- 💰 Product Price Field -->
+        <div class="form-group">
+          <label class="form-label">Product Price (₹)</label>
+          <input type="number" class="form-input" id="productPrice" placeholder="Enter product price" min="0" step="1" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Product Description</label>
+          <textarea class="form-textarea" id="productStory" required></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Product Image</label>
+          <div class="file-upload-wrapper">
+            <input type="file" id="productImage" class="file-upload-input" accept="image/*" onchange="previewImage(event)">
+            <label for="productImage" class="file-upload-label">
+              <i class="fas fa-cloud-upload-alt"></i> Click to upload image
+            </label>
+          </div>
+          <img id="imagePreview" class="image-preview" alt="Preview">
+        </div>
+        <button type="submit" class="form-btn">Save Product</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Link to external JavaScript file -->
+  <script src="script.js"></script>
+</body>
+</html>
